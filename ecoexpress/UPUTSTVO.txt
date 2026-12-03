@@ -1,0 +1,58 @@
+=====================================================================
+  EcoExpress – web aplikacija za kurirsku službu
+  Uputstvo za pokretanje i test nalozi
+=====================================================================
+
+POKRETANJE NA XAMPP-u
+---------------------
+1. Instalirati XAMPP (https://www.apachefriends.org) i u XAMPP Control
+   Panel-u pokrenuti module "Apache" i "MySQL" (dugme Start).
+2. Ceo folder "ecoexpress" kopirati u:  C:\xampp\htdocs\
+   (rezultat: C:\xampp\htdocs\ecoexpress\index.php)
+3. U pregledaču otvoriti http://localhost/phpmyadmin
+   → kartica "Import" → izabrati fajl ecoexpress_bp.sql → dugme "Import".
+   Fajl sam kreira bazu "ecoexpress_bp", sve tabele i test podatke.
+   (Ako baza ecoexpress_bp već postoji, njene tabele se zamenjuju novim.)
+4. Otvoriti aplikaciju:  http://localhost/ecoexpress/
+
+Podešavanja konekcije na bazu nalaze se u fajlu includes/baza.php
+(podrazumevano: host localhost, korisnik root, bez lozinke).
+
+
+TEST NALOZI
+-----------
+Prijava: dugme "Prijava za zaposlene" na početnoj stranici
+(ili direktno http://localhost/ecoexpress/login.php)
+
+  Uloga           Korisničko ime   Lozinka
+  -------------   --------------   ----------
+  Administrator   admin            admin123
+  Operater        marko            marko123
+  Operater        danica           danica123
+  Kurir           petar            petar123
+  Kurir           jelena           jelena123
+
+
+ŠTA MOŽE KOJA ULOGA
+-------------------
+Posetilac (bez prijave)
+  - na početnoj stranici unosi kod za praćenje i vidi status pošiljke
+    i vremensku liniju promena statusa
+  - kodovi za probu: EE-501457 (isporučeno), EE-678039 (u transportu),
+    EE-358084 (primljeno)
+
+Operater
+  - kreira novu pošiljku (kod za praćenje se generiše automatski)
+  - pregleda i pretražuje sve pošiljke, menja im status, briše ih
+  - dodeljuje pošiljke kuririma
+
+Kurir
+  - vidi samo pošiljke koje su njemu dodeljene
+  - menja status: Primljeno → U transportu → Isporučeno
+
+Administrator
+  - kontrolna tabla sa statistikom (korisnici, pošiljke, isporučene,
+    ukupna težina, broj pošiljaka po statusu i po kuriru)
+  - pregled svih pošiljaka sa pretragom i filterima
+  - dodavanje i brisanje korisnika i dodela uloga
+    (administrator, operater, kurir)
