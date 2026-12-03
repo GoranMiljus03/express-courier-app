@@ -9,4 +9,5 @@ PHP (no framework), MySQL, HTML, CSS
 1. Install XAMPP and copy the project into the htdocs folder.
 2. Import the SQL file from the project into MySQL (phpMyAdmin).
 3. Set the database connection in the config file.
-4. Open http://localhost/express-courier-app
+4. Open http://localhost/ecoexpress
+5. 
